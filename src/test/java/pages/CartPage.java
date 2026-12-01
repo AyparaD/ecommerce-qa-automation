@@ -5,6 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import org.openqa.selenium.WebElement;
 
 public class CartPage {
 
@@ -27,11 +28,20 @@ public class CartPage {
         wait.until(ExpectedConditions.elementToBeClickable(cartIcon)).click();
     }
     public void clickCheckout() {
-        wait.until(ExpectedConditions.elementToBeClickable(checkoutButton)).click();
+        System.out.println("Before checkout click: " + driver.getCurrentUrl());
+
+        WebElement button = wait.until(
+                ExpectedConditions.elementToBeClickable(checkoutButton)
+        );
+
+        System.out.println("Checkout button displayed: " + button.isDisplayed());
+        System.out.println("Checkout button enabled: " + button.isEnabled());
+
+        button.click();
+
+        System.out.println("After checkout click: " + driver.getCurrentUrl());
 
         wait.until(ExpectedConditions.urlContains("checkout-step-one.html"));
-
-        System.out.println("Current URL after checkout: " + driver.getCurrentUrl());
     }
 }
 
