@@ -1,6 +1,6 @@
 # ecommerce-qa-automation
 # E-commerce QA Automation Framework
-![E-commerce QA Automation][(https://github.com/AyparaD/ecommerce-qa-automation/actions/workflows/maven.yml/badge.svg)]
+![E-commerce QA Automation](https://github.com/AyparaD/ecommerce-qa-automation/actions/workflows/maven.yml/badge.svg)
 
 End-to-end UI and API automation testing framework built with Java, Selenium WebDriver, TestNG, and REST Assured. The project follows the Page Object Model (POM) design pattern and integrates automated test execution, CI/CD pipelines, and Allure reporting using GitHub Actions.
 
