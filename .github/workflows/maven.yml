@@ -3,12 +3,21 @@ name: E-commerce QA Automation
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
   workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   automation-tests:
@@ -29,6 +38,7 @@ jobs:
         run: mvn -B clean test
 
       - name: Generate Allure HTML Report
+        id: generate_report
         if: always()
         run: mvn -B allure:report
 
@@ -47,3 +57,18 @@ jobs:
           name: allure-results
           path: target/allure-results/
           if-no-files-found: warn
+
+      - name: Setup GitHub Pages
+        if: always() && github.event_name != 'pull_request' && steps.generate_report.outcome == 'success'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        if: always() && github.event_name != 'pull_request' && steps.generate_report.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: target/site/allure-maven-plugin/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: always() && github.event_name != 'pull_request' && steps.generate_report.outcome == 'success'
+        uses: actions/deploy-pages@v5
