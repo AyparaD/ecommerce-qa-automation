@@ -1,48 +1,60 @@
+
 package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 
 public class CheckoutPage {
 
-    private WebDriver driver;
-    private WebDriverWait wait;
+    private final WebDriver driver;
+    private final WebDriverWait wait;
 
     // Locators
-    private By firstNameField = By.id("first-name");
-    private By lastNameField = By.id("last-name");
-    private By postalCodeField = By.id("postal-code");
-    private By continueButton = By.id("continue");
-    private By finishButton = By.id("finish");
+    private final By firstNameField = By.id("first-name");
+    private final By lastNameField = By.id("last-name");
+    private final By postalCodeField = By.id("postal-code");
+    private final By continueButton = By.id("continue");
+    private final By finishButton = By.id("finish");
 
-    private By errorMessage = By.cssSelector("[data-test='error']");
-    private By confirmationMessage = By.className("complete-header");
+    private final By errorMessage =
+            By.cssSelector("[data-test='error']");
+
+    private final By confirmationMessage =
+            By.className("complete-header");
 
     // Constructor
     public CheckoutPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(
-                driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    // Reusable method
+    private void enterText(By locator, String text) {
+
+        WebElement element = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(locator)
+        );
+
+        element.clear();
+        element.sendKeys(text);
     }
 
     // Actions
-
     public void enterFirstName(String firstName) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(firstNameField))
-                .sendKeys(firstName);
+        enterText(firstNameField, firstName);
     }
 
     public void enterLastName(String lastName) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(lastNameField))
-                .sendKeys(lastName);
+        enterText(lastNameField, lastName);
     }
 
     public void enterPostalCode(String postalCode) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(postalCodeField))
-                .sendKeys(postalCode);
+        enterText(postalCodeField, postalCode);
     }
 
     public void clickContinue() {
@@ -51,7 +63,8 @@ public class CheckoutPage {
     }
 
     public void clickFinish() {
-        wait.until(ExpectedConditions.elementToBeClickable(finishButton)).click();
+        wait.until(ExpectedConditions.elementToBeClickable(finishButton))
+                .click();
     }
 
     public void fillCheckoutInformation(
@@ -60,9 +73,11 @@ public class CheckoutPage {
         enterFirstName(firstName);
         enterLastName(lastName);
         enterPostalCode(postalCode);
+
         clickContinue();
     }
 
+    // Validation methods
     public String getErrorMessage() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(errorMessage)
@@ -75,4 +90,3 @@ public class CheckoutPage {
         ).getText();
     }
 }
-

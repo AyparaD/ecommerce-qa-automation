@@ -105,4 +105,75 @@ import static org.hamcrest.Matchers.*;
                     .statusCode(200);
 
         }
+
+
+    // Negative API Test
+    @Description("Verify that API returns 404 for a non-existing endpoint")
+    @Test
+    public void verifyGetNonExistingEndpoint() {
+
+        given()
+
+                .when()
+                .get("/invalid-endpoint")
+
+                .then()
+                .statusCode(404);
     }
+
+    // Negative API Test
+    @Description("Verify API response for a non-existing post ID")
+    @Test
+    public void verifyGetNonExistingPost() {
+
+        given()
+
+                .when()
+                .get("/posts/999999")
+
+                .then()
+                .statusCode(404);
+    }
+
+
+    // Negative API Test
+    @Description("Verify API returns an empty list for a non-existing user ID")
+    @Test
+    public void verifyGetPostsForNonExistingUser() {
+
+        given()
+
+                .when()
+                .get("/posts?userId=999999")
+
+                .then()
+                .statusCode(200)
+                .body("$", hasSize(0));
+    }
+
+    // Negative API Test
+    @Description("Verify API response when creating a post without title")
+    @Test
+    public void verifyCreatePostWithoutTitle() {
+
+        String requestBody = """
+            {
+                "body": "REST Assured Negative Testing",
+                "userId": 1
+            }
+            """;
+
+        given()
+                .header("Content-Type", "application/json")
+                .body(requestBody)
+
+                .when()
+                .post("/posts")
+
+                .then()
+                .log().all()
+                .statusCode(201);
+    }
+
+
+}

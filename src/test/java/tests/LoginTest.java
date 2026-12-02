@@ -12,7 +12,7 @@ import org.testng.annotations.Test;
 public class LoginTest extends BaseTest {
 
     @DataProvider(name = "invalidLoginData")
-    public Object[][] invalidCredentials() {
+    public Object[][] invalidLoginData() {
 
         return new Object[][] {
                 {"wrong_user", "secret_sauce",
@@ -30,6 +30,19 @@ public class LoginTest extends BaseTest {
                 {"locked_out_user", "secret_sauce",
                         "Epic sadface: Sorry, this user has been locked out."}
         };
+    }
+
+    @Test
+    public void verifySuccessfulLogin() {
+
+        LoginPage loginPage = new LoginPage(driver);
+
+        loginPage.login("standard_user", "secret_sauce");
+
+        Assert.assertTrue(
+                driver.getCurrentUrl().contains("inventory.html"),
+                "User was not redirected to the inventory page!"
+        );
     }
 
     @Test(dataProvider = "invalidLoginData")
