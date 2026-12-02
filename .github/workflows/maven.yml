@@ -66,9 +66,12 @@ jobs:
         if: always() && github.event_name != 'pull_request' && steps.generate_report.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
+          name: allure-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: target/site/allure-maven-plugin/
 
       - name: Deploy to GitHub Pages
         id: deployment
         if: always() && github.event_name != 'pull_request' && steps.generate_report.outcome == 'success'
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: allure-pages-${{ github.run_id }}-${{ github.run_attempt }}
