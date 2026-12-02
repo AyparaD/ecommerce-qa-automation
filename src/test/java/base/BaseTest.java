@@ -5,6 +5,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import utils.ConfigReader;
+import java.util.HashMap;
+import java.util.Map;
 
 public class BaseTest {
 
@@ -15,6 +18,17 @@ public class BaseTest {
 
         ChromeOptions options = new ChromeOptions();
 
+        // Chrome-un parol saxlama / "Change your password" popup-unu söndür
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("profile.password_manager_leak_detection", false);
+        options.setExperimentalOption("prefs", prefs);
+
+        options.addArguments("--incognito");
+        options.addArguments("--disable-features=PasswordLeakDetection,PasswordManagerOnboarding");
+        options.addArguments("--disable-notifications");
+
         if ("true".equalsIgnoreCase(System.getenv("CI"))) {
             options.addArguments("--headless=new");
             options.addArguments("--no-sandbox");
@@ -23,11 +37,8 @@ public class BaseTest {
         }
 
         driver = new ChromeDriver(options);
-
         driver.manage().window().maximize();
-
         driver.get("https://www.saucedemo.com/");
-
     }
 
     @AfterMethod
