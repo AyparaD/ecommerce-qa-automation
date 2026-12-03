@@ -1,3 +1,4 @@
+
 package tests;
 
 import org.testng.annotations.Listeners;
@@ -8,7 +9,6 @@ import pages.InventoryPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-
 @Listeners(TestListener.class)
 public class ProductTest extends BaseTest {
 
@@ -16,13 +16,13 @@ public class ProductTest extends BaseTest {
     public void verifyAddProductToCart() {
 
         // Login
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
 
         loginPage.login("standard_user", "secret_sauce");
 
         // Add product
         InventoryPage inventoryPage =
-                new InventoryPage(driver);
+                new InventoryPage(getDriver());
 
         inventoryPage.addBackpackToCart();
 
@@ -41,13 +41,13 @@ public class ProductTest extends BaseTest {
     public void verifyRemoveProductFromCart() {
 
         // Login
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
 
         loginPage.login("standard_user", "secret_sauce");
 
         // Add product first
         InventoryPage inventoryPage =
-                new InventoryPage(driver);
+                new InventoryPage(getDriver());
 
         inventoryPage.addBackpackToCart();
 

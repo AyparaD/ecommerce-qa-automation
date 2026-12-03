@@ -1,3 +1,4 @@
+
 package tests;
 
 import org.testng.annotations.Listeners;
@@ -35,12 +36,12 @@ public class LoginTest extends BaseTest {
     @Test
     public void verifySuccessfulLogin() {
 
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
 
         loginPage.login("standard_user", "secret_sauce");
 
         Assert.assertTrue(
-                driver.getCurrentUrl().contains("inventory.html"),
+                getDriver().getCurrentUrl().contains("inventory.html"),
                 "User was not redirected to the inventory page!"
         );
     }
@@ -51,7 +52,7 @@ public class LoginTest extends BaseTest {
             String password,
             String expectedError) {
 
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
 
         loginPage.login(username, password);
 

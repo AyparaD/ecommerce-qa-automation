@@ -6,19 +6,21 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import utils.ConfigReader;
+
 import java.util.HashMap;
 import java.util.Map;
 
 public class BaseTest {
 
-    protected WebDriver driver;
+    protected static final ThreadLocal<WebDriver> driver =
+            new ThreadLocal<>();
 
     @BeforeMethod
     public void setUp() {
 
         ChromeOptions options = new ChromeOptions();
 
-        // Chrome-un parol saxlama / "Change your password" popup-unu söndür
+        // Disable Chrome password manager popups
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
@@ -36,21 +38,23 @@ public class BaseTest {
             options.addArguments("--window-size=1920,1080");
         }
 
-        driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
-        driver.get("https://www.saucedemo.com/");
+        WebDriver webDriver = new ChromeDriver(options);
+        driver.set(webDriver);
+
+        getDriver().manage().window().maximize();
+        getDriver().get("https://www.saucedemo.com/");
     }
 
     @AfterMethod
     public void tearDown() {
 
-        if (driver != null) {
-            driver.quit();
+        if (driver.get() != null) {
+            driver.get().quit();
+            driver.remove();
         }
-
     }
 
     public WebDriver getDriver() {
-        return driver;
+        return driver.get();
     }
 }

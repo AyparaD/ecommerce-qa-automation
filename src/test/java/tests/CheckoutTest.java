@@ -1,3 +1,4 @@
+
 package tests;
 
 import org.testng.annotations.Listeners;
@@ -18,25 +19,25 @@ public class CheckoutTest extends BaseTest {
     public void verifySuccessfulCheckout() {
 
         // Step 1: Login
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
         loginPage.login("standard_user", "secret_sauce");
 
-        System.out.println("Current URL: " + driver.getCurrentUrl());
-        System.out.println("Page title: " + driver.getTitle());
+        System.out.println("Current URL: " + getDriver().getCurrentUrl());
+        System.out.println("Page title: " + getDriver().getTitle());
 
         // Step 2: Add product
-        InventoryPage inventoryPage = new InventoryPage(driver);
+        InventoryPage inventoryPage = new InventoryPage(getDriver());
         inventoryPage.addBackpackToCart();
 
         // Step 3: Open cart
-        CartPage cartPage = new CartPage(driver);
+        CartPage cartPage = new CartPage(getDriver());
         cartPage.openCart();
 
         // Step 4: Proceed to checkout
         cartPage.clickCheckout();
 
         // Step 5: Fill checkout information
-        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(getDriver());
 
         checkoutPage.fillCheckoutInformation(
                 "Aypara",
@@ -62,21 +63,20 @@ public class CheckoutTest extends BaseTest {
     public void verifyCheckoutWithEmptyFirstName() {
 
         // Login
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
         loginPage.login("standard_user", "secret_sauce");
 
-
         // Add product
-        InventoryPage inventoryPage = new InventoryPage(driver);
+        InventoryPage inventoryPage = new InventoryPage(getDriver());
         inventoryPage.addBackpackToCart();
 
         // Open cart
-        CartPage cartPage = new CartPage(driver);
+        CartPage cartPage = new CartPage(getDriver());
         cartPage.openCart();
         cartPage.clickCheckout();
 
         // Leave first name empty
-        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(getDriver());
 
         checkoutPage.enterLastName("QA");
         checkoutPage.enterPostalCode("AZ1000");
