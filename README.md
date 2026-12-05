@@ -117,7 +117,7 @@ The report includes:
 
 **View the latest Allure Report:**
 
-[Open Allure Test Report]((https://ayparad.github.io/ecommerce-qa-automation/)
+[Open Allure Test Report](https://ayparad.github.io/ecommerce-qa-automation/)
 
 ## How to Run Locally
 
