@@ -155,7 +155,7 @@ mvn clean test
 
 ## Test Execution Summary
 
-The automation framework currently contains 13 test cases covering UI and API functionality.
+The automation framework currently contains 18 test cases covering UI and API functionality.
 
 | Metric | Result |
 |---|---:|
