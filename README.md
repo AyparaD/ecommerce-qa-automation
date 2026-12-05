@@ -150,8 +150,8 @@ The automation framework currently contains 13 test cases covering UI and API fu
 
 | Metric | Result |
 |---|---:|
-| Total Tests | 13 |
-| Passed | 13 |
+| Total Tests | 18 |
+| Passed | 18 |
 | Failed | 0 |
 | Errors | 0 |
 | Skipped | 0 |
