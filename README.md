@@ -19,7 +19,8 @@ End-to-end UI and API automation testing framework built with Java, Selenium Web
 | Page Object Model (POM) | Test automation design pattern |
 
 
-///text ecommerce-qa-automation/
+```text
+ecommerce-qa-automation/
 │
 ├── .allure/
 │
@@ -62,7 +63,8 @@ End-to-end UI and API automation testing framework built with Java, Selenium Web
 ├── .gitignore
 ├── pom.xml
 ├── README.md
-└── testng.xml ///
+└── testng.xml
+```
 
 ## Automated Test Scenarios
 
