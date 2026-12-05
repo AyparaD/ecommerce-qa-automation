@@ -18,11 +18,16 @@ End-to-end UI and API automation testing framework built with Java, Selenium Web
 | GitHub Actions | CI/CD pipeline and automated test execution |
 | Page Object Model (POM) | Test automation design pattern |
 
+
 ecommerce-qa-automation/
 │
 ├── .allure/
 │
 ├── .github/
+│   └── workflows/
+│       └── maven.yml
+│
+├── .idea/
 │
 ├── src/
 │   └── test/
@@ -45,16 +50,20 @@ ecommerce-qa-automation/
 │       │   │   └── ProductTest.java
 │       │   │
 │       │   └── utils/
+│       │       ├── ConfigReader.java
 │       │       └── TestListener.java
 │       │
+│       ├── resoucesBrowserURL/
+│       │
 │       └── resources/
-│           └── allure.properties
 │
 ├── target/
 │
 ├── .gitignore
 ├── pom.xml
-└── README.md
+├── README.md
+└── testng.xml
+
 
 ## Automated Test Scenarios
 
